@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newton's Laws of Motion — Science Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1b2a;
+    --bg2: #112240;
+    --bg3: #1a3353;
+    --card: #152a45;
+    --law1: #ff6b35;
+    --law2: #00d4aa;
+    --law3: #a855f7;
+    --quiz: #ffd60a;
+    --text: #e8f4fd;
+    --muted: #8ab4d4;
+    --white: #ffffff;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+    --radius: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ═══ STARS BG ═══ */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(2px 2px at 20% 90%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(2px 2px at 55% 45%, rgba(255,255,255,0.2) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ═══ NAV ═══ */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,27,42,0.9);
+    backdrop-filter: blur(12px);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-logo {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.6rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--law1), var(--quiz));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links button {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    color: var(--muted);
+    padding: 7px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    transition: all 0.25s;
+    letter-spacing: 0.3px;
+  }
+  .nav-links button:hover,
+  .nav-links button.active {
+    color: var(--white);
+    border-color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ═══ HERO ═══ */
+  .hero {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 80px 20px 60px;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse at center, rgba(0,212,170,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,212,170,0.15);
+    border: 1px solid rgba(0,212,170,0.4);
+    color: var(--law2);
+    padding: 6px 18px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeDown 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 800; line-height: 1.1;
+    animation: fadeDown 0.7s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--law1); }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.1rem; max-width: 500px; margin: 16px auto 40px;
+    animation: fadeDown 0.7s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+    animation: fadeDown 0.7s 0.3s ease both;
+  }
+  .btn {
+    padding: 13px 32px; border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700; font-size: 0.95rem;
+    cursor: pointer; border: none; transition: all 0.25s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--law1), #ff9500);
+    color: var(--white);
+    box-shadow: 0 4px 20px rgba(255,107,53,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,107,53,0.5); }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.2);
+    color: var(--text);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+
+  /* ═══ SECTION TITLES ═══ */
+  .section-title {
+    text-align: center;
+    font-family: 'Baloo 2', cursive;
+    font-size: 2rem; font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .section-sub { text-align: center; color: var(--muted); margin-bottom: 40px; }
+
+  /* ═══ LAW CARDS ═══ */
+  #laws { position: relative; z-index: 1; padding: 60px 20px; max-width: 1100px; margin: 0 auto; }
+
+  .laws-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .law-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .law-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .law-card:nth-child(1)::before { background: var(--law1); }
+  .law-card:nth-child(2)::before { background: var(--law2); }
+  .law-card:nth-child(3)::before { background: var(--law3); }
+  .law-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+
+  .law-number {
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.75rem; font-weight: 800;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .law-card:nth-child(1) .law-number { color: var(--law1); }
+  .law-card:nth-child(2) .law-number { color: var(--law2); }
+  .law-card:nth-child(3) .law-number { color: var(--law3); }
+
+  .law-icon { font-size: 2.8rem; margin-bottom: 14px; }
+  .law-card h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.4rem; font-weight: 800; margin-bottom: 10px;
+  }
+  .law-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; }
+  .law-quote {
+    font-style: italic;
+    font-size: 0.88rem;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .law-card:nth-child(1) .law-quote { background: rgba(255,107,53,0.12); border-left: 3px solid var(--law1); color: #ffb299; }
+  .law-card:nth-child(2) .law-quote { background: rgba(0,212,170,0.12); border-left: 3px solid var(--law2); color: #7ffce8; }
+  .law-card:nth-child(3) .law-quote { background: rgba(168,85,247,0.12); border-left: 3px solid var(--law3); color: #d4a7ff; }
+
+  .sim-btn {
+    width: 100%; padding: 11px;
+    border-radius: 12px; border: none;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .law-card:nth-child(1) .sim-btn { background: var(--law1); color: var(--white); }
+  .law-card:nth-child(2) .sim-btn { background: var(--law2); color: #0d1b2a; }
+  .law-card:nth-child(3) .sim-btn { background: var(--law3); color: var(--white); }
+  .sim-btn:hover { opacity: 0.85; transform: scale(1.02); }
+
+  /* ═══ SIMULATION MODAL ═══ */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px);
+    justify-content: center; align-items: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--bg2);
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.1);
+    width: 100%; max-width: 680px;
+    max-height: 90vh; overflow-y: auto;
+    padding: 36px;
+    position: relative;
+    animation: popIn 0.3s ease;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: rgba(255,255,255,0.08); border: none;
+    color: var(--text); font-size: 1.2rem;
+    width: 36px; height: 36px; border-radius: 50%;
+    cursor: pointer; transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.15); }
+
+  .modal-tag {
+    font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .modal h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.8rem; font-weight: 800; margin-bottom: 6px;
+  }
+  .modal-desc { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+
+  /* SIM CANVAS */
+  .sim-canvas-wrap {
+    background: var(--bg);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+  canvas { display: block; }
+
+  .sim-controls {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .sim-controls label {
+    display: flex; flex-direction: column; gap: 4px;
+    font-size: 0.8rem; font-weight: 700; color: var(--muted);
+    flex: 1; min-width: 120px;
+  }
+  .sim-controls input[type=range] {
+    accent-color: var(--law2);
+    width: 100%;
+  }
+  .sim-ctrl-btns { display: flex; gap: 10px; }
+  .ctrl-btn {
+    padding: 9px 22px; border-radius: 10px;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85rem;
+    border: none; cursor: pointer; transition: all 0.2s;
+    flex: 1;
+  }
+  .ctrl-btn-primary { background: var(--law2); color: #0d1b2a; }
+  .ctrl-btn-secondary { background: rgba(255,255,255,0.08); color: var(--text); }
+  .ctrl-btn:hover { opacity: 0.85; }
+
+  .sim-fact {
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px; padding: 14px 18px;
+    font-size: 0.88rem; color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .sim-fact strong { color: var(--text); }
+
+  /* ═══ QUIZ SECTION ═══ */
+  #quiz {
+    position: relative; z-index: 1;
+    padding: 60px 20px;
+    max-width: 800px; margin: 0 auto;
+  }
+  .quiz-badge {
+    display: inline-block;
+    background: rgba(255,214,10,0.15);
+    border: 1px solid rgba(255,214,10,0.4);
+    color: var(--quiz);
+    padding: 6px 18px; border-radius: 50px;
+    font-size: 0.75rem; font-weight: 800;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .quiz-intro {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 40px;
+    text-align: center;
+    border: 1px solid rgba(255,214,10,0.15);
+  }
+  .quiz-intro .big-emoji { font-size: 4rem; margin-bottom: 16px; }
+  .quiz-intro h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.8rem; font-weight: 800; margin-bottom: 10px;
+  }
+  .quiz-intro p { color: var(--muted); margin-bottom: 24px; }
+  .start-quiz-btn {
+    background: linear-gradient(135deg, var(--quiz), #ff9500);
+    color: #0d1b2a;
+    padding: 14px 40px; border-radius: 50px;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem;
+    border: none; cursor: pointer; transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(255,214,10,0.3);
+  }
+  .start-quiz-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,214,10,0.4); }
+
+  /* QUIZ ACTIVE */
+  .quiz-active { display: none; }
+  .quiz-progress-wrap { margin-bottom: 20px; }
+  .quiz-progress-info {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 8px;
+  }
+  .quiz-progress-bar {
+    height: 6px; background: rgba(255,255,255,0.1); border-radius: 50px; overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--quiz), #ff9500);
+    border-radius: 50px; transition: width 0.4s ease;
+  }
+  .question-card {
+    background: var(--card); border-radius: var(--radius);
+    padding: 36px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .q-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 50px; margin-bottom: 16px;
+  }
+  .q-text {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.4rem; font-weight: 700; margin-bottom: 24px; line-height: 1.3;
+  }
+  .options-grid { display: grid; gap: 12px; }
+  .option-btn {
+    background: rgba(255,255,255,0.04);
+    border: 2px solid rgba(255,255,255,0.1);
+    color: var(--text);
+    padding: 14px 20px; border-radius: 14px;
+    font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 0.95rem;
+    text-align: left; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .option-btn:hover:not(.disabled) { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.25); }
+  .option-btn.correct { background: rgba(0,212,170,0.15); border-color: var(--law2); color: #7ffce8; }
+  .option-btn.wrong { background: rgba(255,107,53,0.15); border-color: var(--law1); color: #ffb299; }
+  .option-btn.disabled { cursor: not-allowed; }
+  .option-letter {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 800; flex-shrink: 0;
+  }
+  .feedback-msg {
+    margin-top: 16px; padding: 14px 18px;
+    border-radius: 12px; font-size: 0.9rem; font-weight: 600;
+    display: none;
+  }
+  .feedback-msg.show { display: block; }
+  .feedback-msg.correct { background: rgba(0,212,170,0.12); color: #7ffce8; }
+  .feedback-msg.wrong { background: rgba(255,107,53,0.12); color: #ffb299; }
+  .next-btn {
+    margin-top: 20px; width: 100%;
+    background: linear-gradient(135deg, var(--quiz), #ff9500);
+    color: #0d1b2a;
+    padding: 13px; border-radius: 50px;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95rem;
+    border: none; cursor: pointer; transition: all 0.2s;
+    display: none;
+  }
+  .next-btn.show { display: block; }
+  .next-btn:hover { opacity: 0.85; }
+
+  /* QUIZ RESULTS */
+  .quiz-results {
+    background: var(--card); border-radius: var(--radius);
+    padding: 40px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+    display: none;
+  }
+  .score-circle {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: 5px solid;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Baloo 2', cursive;
+  }
+  .score-num { font-size: 2.2rem; font-weight: 800; }
+  .score-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; }
+  .results-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2rem; font-weight: 800; margin-bottom: 10px;
+  }
+  .results-msg { color: var(--muted); margin-bottom: 28px; }
+  .retry-btn {
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.15);
+    color: var(--text);
+    padding: 12px 36px; border-radius: 50px;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .retry-btn:hover { background: rgba(255,255,255,0.12); }
+
+  /* ═══ FOOTER ═══ */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center; padding: 40px 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    color: var(--muted); font-size: 0.85rem;
+  }
+
+  /* ═══ ANIMATIONS ═══ */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">⚗️ Newton's Lab</div>
+  <div class="nav-links">
+    <button onclick="scrollTo('#laws')" class="active">Laws</button>
+    <button onclick="scrollTo('#quiz')">Quiz</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">🔭 Interactive Science</div>
+  <h1>Explore <span>Newton's</span><br>Laws of Motion</h1>
+  <p>Play with simulations and test your knowledge — science has never been this fun!</p>
+  <div class="hero-btns">
+    <button class="btn btn-primary" onclick="scrollTo('#laws')">🚀 Start Exploring</button>
+    <button class="btn btn-outline" onclick="scrollTo('#quiz')">📝 Take the Quiz</button>
+  </div>
+</section>
+
+<!-- LAWS -->
+<section id="laws">
+  <p class="section-sub" style="margin-top:-10px;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--law2);font-weight:800;">THE THREE LAWS</p>
+  <h2 class="section-title">Click a Law to Simulate It!</h2>
+  <p class="section-sub">Isaac Newton's three laws explain how everything in the universe moves.</p>
+
+  <div class="laws-grid">
+    <!-- LAW 1 -->
+    <div class="law-card" onclick="openSim(1)">
+      <div class="law-number">First Law</div>
+      <div class="law-icon">🛸</div>
+      <h3>Law of Inertia</h3>
+      <p>An object at rest stays at rest, and an object in motion stays in motion — unless a force acts on it.</p>
+      <div class="law-quote">"A body continues in its state of rest or uniform motion unless acted upon by an external force."</div>
+      <button class="sim-btn">▶ Launch Simulation</button>
+    </div>
+    <!-- LAW 2 -->
+    <div class="law-card" onclick="openSim(2)">
+      <div class="law-number">Second Law</div>
+      <div class="law-icon">🚀</div>
+      <h3>Force = Mass × Acceleration</h3>
+      <p>The bigger the force on an object, the faster it accelerates. A heavier object needs more force to move.</p>
+      <div class="law-quote">"The acceleration of an object depends on the net force and inversely on its mass: F = ma"</div>
+      <button class="sim-btn">▶ Launch Simulation</button>
+    </div>
+    <!-- LAW 3 -->
+    <div class="law-card" onclick="openSim(3)">
+      <div class="law-number">Third Law</div>
+      <div class="law-icon">💥</div>
+      <h3>Action & Reaction</h3>
+      <p>For every action there is an equal and opposite reaction. Forces always come in pairs!</p>
+      <div class="law-quote">"For every action, there is an equal and opposite reaction."</div>
+      <button class="sim-btn">▶ Launch Simulation</button>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div style="text-align:center">
+    <div class="quiz-badge">🎯 Knowledge Check</div>
+  </div>
+  <h2 class="section-title">Test Your Knowledge!</h2>
+  <p class="section-sub">Answer questions about Newton's 3 Laws of Motion.</p>
+
+  <!-- INTRO -->
+  <div class="quiz-intro" id="quizIntro">
+    <div class="big-emoji">🧠</div>
+    <h2>Ready to become a Science Champion?</h2>
+    <p>10 fun questions about Newton's Laws. Choose the right answer and see how well you know your physics!</p>
+    <button class="start-quiz-btn" onclick="startQuiz()">🚀 Start Quiz!</button>
+  </div>
+
+  <!-- ACTIVE -->
+  <div class="quiz-active" id="quizActive">
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-info">
+        <span id="qNum">Question 1 of 10</span>
+        <span id="qScore">⭐ Score: 0</span>
+      </div>
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="progressFill" style="width:10%"></div>
+      </div>
+    </div>
+    <div class="question-card">
+      <div class="q-tag" id="qTag">Law 1</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-msg" id="feedbackMsg"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="quiz-results" id="quizResults">
+    <div class="score-circle" id="scoreCircle">
+      <span class="score-num" id="finalScore">0/10</span>
+      <span class="score-label">Score</span>
+    </div>
+    <div class="results-title" id="resultsTitle">Great Job!</div>
+    <p class="results-msg" id="resultsMsg"></p>
+    <button class="start-quiz-btn" onclick="startQuiz()" style="margin-right:10px">🔄 Try Again</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>⚗️ <strong>Newton's Lab</strong> — Making Physics Fun for Everyone 🌟</p>
+  <p style="margin-top:6px;opacity:0.6">Based on Sir Isaac Newton's Principia Mathematica (1687)</p>
+</footer>
+
+<!-- SIMULATION MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeSimOnOverlay(event)">
+  <div class="modal" id="simModal">
+    <button class="modal-close" onclick="closeSim()">✕</button>
+    <div class="modal-tag" id="simTag"></div>
+    <h2 id="simTitle"></h2>
+    <p class="modal-desc" id="simDesc"></p>
+    <div class="sim-canvas-wrap">
+      <canvas id="simCanvas" width="620" height="260"></canvas>
+    </div>
+    <div class="sim-controls" id="simControls"></div>
+    <div class="sim-ctrl-btns">
+      <button class="ctrl-btn ctrl-btn-primary" id="playBtn" onclick="togglePlay()">⏸ Pause</button>
+      <button class="ctrl-btn ctrl-btn-secondary" onclick="resetSim()">↺ Reset</button>
+    </div>
+    <div class="sim-fact" id="simFact"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════
+function scrollTo(id) {
+  document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════
+//  SIMULATION ENGINE
+// ══════════════════════════════════════════
+let animId = null;
+let simRunning = true;
+let currentSim = 0;
+let simState = {};
+
+const simData = {
+  1: {
+    tag: '🛸 FIRST LAW',
+    tagColor: '#ff6b35',
+    title: 'The Law of Inertia',
+    desc: 'Watch how an object keeps moving until friction or a force stops it. Adjust friction to see the difference!',
+    fact: '<strong>Fun Fact:</strong> In outer space, there\'s almost zero friction — so a spaceship would travel forever without any engine! This is why Newton\'s First Law is sometimes called "Inertia."',
+    controls: `
+      <label>Friction (0 = space, 1 = rough)
+        <input type="range" min="0" max="100" value="10" id="frictionSlider" oninput="updateSim1()">
+      </label>
+      <label>Push Force
+        <input type="range" min="1" max="10" value="5" id="forceSlider" oninput="updateSim1()">
+      </label>
+    `
+  },
+  2: {
+    tag: '🚀 SECOND LAW',
+    tagColor: '#00d4aa',
+    title: 'F = Mass × Acceleration',
+    desc: 'Apply force to boxes of different mass. See how lighter objects accelerate faster with the same force!',
+    fact: '<strong>Fun Fact:</strong> If you push a shopping cart and a car with the same force, the cart moves much faster because it has less mass. That\'s F = ma in action!',
+    controls: `
+      <label>Applied Force (N)
+        <input type="range" min="1" max="20" value="8" id="forceSlider2" oninput="updateSim2()">
+      </label>
+    `
+  },
+  3: {
+    tag: '💥 THIRD LAW',
+    tagColor: '#a855f7',
+    title: 'Action & Reaction',
+    desc: 'Watch two balls collide! When ball A pushes ball B, ball B pushes back equally in the opposite direction.',
+    fact: '<strong>Fun Fact:</strong> When you walk, your foot pushes the ground backward (action) and the ground pushes you forward (reaction). Without reaction forces you couldn\'t walk at all!',
+    controls: `
+      <label>Ball Speed
+        <input type="range" min="1" max="8" value="3" id="speedSlider" oninput="updateSim3()">
+      </label>
+      <label>Ball 1 Mass
+        <input type="range" min="1" max="5" value="2" id="massSlider" oninput="updateSim3()">
+      </label>
+    `
+  }
+};
+
+function openSim(n) {
+  currentSim = n;
+  const d = simData[n];
+  document.getElementById('simTag').textContent = d.tag;
+  document.getElementById('simTag').style.color = d.tagColor;
+  document.getElementById('simTitle').textContent = d.title;
+  document.getElementById('simDesc').textContent = d.desc;
+  document.getElementById('simFact').innerHTML = d.fact;
+  document.getElementById('simControls').innerHTML = d.controls;
+  document.getElementById('modalOverlay').classList.add('open');
+  simRunning = true;
+  document.getElementById('playBtn').textContent = '⏸ Pause';
+  initSim(n);
+}
+
+function closeSimOnOverlay(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeSim();
+}
+
+function closeSim() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  cancelAnimationFrame(animId);
+}
+
+function togglePlay() {
+  simRunning = !simRunning;
+  document.getElementById('playBtn').textContent = simRunning ? '⏸ Pause' : '▶ Play';
+  if (simRunning) loopSim();
+}
+
+function resetSim() {
+  initSim(currentSim);
+}
+
+function initSim(n) {
+  cancelAnimationFrame(animId);
+  const canvas = document.getElementById('simCanvas');
+  const ctx = canvas.getContext('2d');
+  if (n === 1) initSim1(canvas, ctx);
+  if (n === 2) initSim2(canvas, ctx);
+  if (n === 3) initSim3(canvas, ctx);
+  loopSim();
+}
+
+function loopSim() {
+  if (!simRunning) return;
+  const canvas = document.getElementById('simCanvas');
+  const ctx = canvas.getContext('2d');
+  if (currentSim === 1) drawSim1(canvas, ctx);
+  if (currentSim === 2) drawSim2(canvas, ctx);
+  if (currentSim === 3) drawSim3(canvas, ctx);
+  animId = requestAnimationFrame(loopSim);
+}
+
+// ─── SIM 1: INERTIA ───
+function initSim1(canvas, ctx) {
+  const fr = (document.getElementById('frictionSlider')?.value || 10) / 1000;
+  const force = (document.getElementById('forceSlider')?.value || 5) * 0.5;
+  simState = { x: 40, vx: force, friction: fr, r: 22 };
+}
+function updateSim1() {
+  const fr = document.getElementById('frictionSlider').value / 1000;
+  const force = document.getElementById('forceSlider').value * 0.5;
+  simState.friction = fr;
+  simState.vx = Math.max(simState.vx, 0.1);
+}
+function drawSim1(canvas, ctx) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  // stars bg
+  ctx.fillStyle = '#0d1b2a';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  // ground
+  const gy = 200;
+  ctx.fillStyle = '#1a3353';
+  ctx.fillRect(0, gy, canvas.width, canvas.height - gy);
+  // friction label
+  ctx.fillStyle = '#8ab4d4';
+  ctx.font = '12px Nunito';
+  const frVal = (simState.friction * 1000).toFixed(0);
+  ctx.fillText(`Friction: ${frVal}/1000`, 10, 30);
+
+  // motion trail
+  if (simState.trail) {
+    simState.trail.forEach((t, i) => {
+      ctx.beginPath();
+      ctx.arc(t, gy - simState.r, simState.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,107,53,${(i / simState.trail.length) * 0.15})`;
+      ctx.fill();
+    });
+  } else { simState.trail = []; }
+
+  // ball
+  ctx.beginPath();
+  ctx.arc(simState.x, gy - simState.r, simState.r, 0, Math.PI * 2);
+  const g = ctx.createRadialGradient(simState.x - 6, gy - simState.r - 6, 2, simState.x, gy - simState.r, simState.r);
+  g.addColorStop(0, '#ffb299');
+  g.addColorStop(1, '#ff6b35');
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // velocity arrow
+  if (simState.vx > 0.1) {
+    const ax = simState.x + simState.r;
+    const ay = gy - simState.r;
+    const len = Math.min(simState.vx * 8, 80);
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.lineTo(ax + len, ay);
+    ctx.strokeStyle = '#ffd60a';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(ax + len, ay - 5);
+    ctx.lineTo(ax + len + 8, ay);
+    ctx.lineTo(ax + len, ay + 5);
+    ctx.fillStyle = '#ffd60a';
+    ctx.fill();
+  }
+
+  // speed text
+  ctx.fillStyle = simState.vx < 0.05 ? '#ff6b35' : '#7ffce8';
+  ctx.font = 'bold 12px Nunito';
+  ctx.fillText(`Speed: ${Math.abs(simState.vx).toFixed(2)} px/frame`, 10, 50);
+  ctx.fillStyle = '#8ab4d4';
+  ctx.fillText(simState.vx < 0.05 ? '🛑 Object stopped (inertia)' : '🏃 Object moving (inertia)', 10, 68);
+
+  // physics
+  simState.trail.push(simState.x);
+  if (simState.trail.length > 20) simState.trail.shift();
+  simState.x += simState.vx;
+  simState.vx = Math.max(simState.vx - simState.friction, 0);
+  if (simState.x > canvas.width + simState.r) {
+    simState.x = -simState.r;
+    const force = (document.getElementById('forceSlider')?.value || 5) * 0.5;
+    simState.vx = force;
+  }
+}
+
+// ─── SIM 2: F=ma ───
+function initSim2(canvas, ctx) {
+  simState = {
+    boxes: [
+      { label: 'Light Box', mass: 1, x: 20, vx: 0, color: '#00d4aa', emoji: '📦' },
+      { label: 'Heavy Box', mass: 4, x: 20, vx: 0, color: '#a855f7', emoji: '🪨' }
+    ],
+    force: (document.getElementById('forceSlider2')?.value || 8) * 0.1,
+    started: false
+  };
+  setTimeout(() => { simState.started = true; }, 500);
+}
+function updateSim2() {
+  simState.force = document.getElementById('forceSlider2').value * 0.1;
+}
+function drawSim2(canvas, ctx) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#0d1b2a';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const forceVal = (document.getElementById('forceSlider2')?.value || 8);
+  const yPositions = [80, 170];
+  const boxH = 50;
+
+  simState.boxes.forEach((b, i) => {
+    const y = yPositions[i];
+    const acc = simState.force / b.mass;
+    if (simState.started) b.vx = Math.min(b.vx + acc, 8);
+
+    // track
+    ctx.fillStyle = 'rgba(255,255,255,0.04)';
+    ctx.fillRect(20, y + boxH / 2 - 2, canvas.width - 40, 4);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fillRect(20, y + boxH / 2 - 1, canvas.width - 40, 2);
+
+    // box
+    const bx = Math.max(20, Math.min(b.x, canvas.width - 70));
+    ctx.fillStyle = b.color + '22';
+    ctx.strokeStyle = b.color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(bx, y, 60, boxH, 8);
+    ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = b.color;
+    ctx.font = 'bold 11px Nunito';
+    ctx.textAlign = 'center';
+    ctx.fillText(b.label, bx + 30, y - 8);
+    ctx.font = '20px sans-serif';
+    ctx.fillText(b.emoji, bx + 30, y + boxH / 2 + 8);
+
+    // acceleration arrow
+    if (b.vx > 0.01) {
+      const arrowLen = Math.min(b.vx * 10, 60);
+      ctx.beginPath();
+      ctx.moveTo(bx + 60, y + boxH / 2);
+      ctx.lineTo(bx + 60 + arrowLen, y + boxH / 2);
+      ctx.strokeStyle = '#ffd60a';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(bx + 60 + arrowLen, y + boxH / 2 - 5);
+      ctx.lineTo(bx + 60 + arrowLen + 8, y + boxH / 2);
+      ctx.lineTo(bx + 60 + arrowLen, y + boxH / 2 + 5);
+      ctx.fillStyle = '#ffd60a';
+      ctx.fill();
+    }
+
+    // stats
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#8ab4d4';
+    ctx.font = '11px Nunito';
+    ctx.fillText(`mass=${b.mass}kg  a=${acc.toFixed(2)} m/s²`, 10, y + boxH + 16);
+
+    b.x += b.vx;
+    if (b.x > canvas.width) { b.x = 20; b.vx = 0; }
+  });
+
+  // F label
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ff6b35';
+  ctx.font = 'bold 13px Nunito';
+  ctx.fillText(`Force = ${forceVal}N applied to both boxes`, canvas.width / 2, 20);
+  ctx.textAlign = 'left';
+}
+
+// ─── SIM 3: ACTION-REACTION ───
+function initSim3(canvas, ctx) {
+  const spd = (document.getElementById('speedSlider')?.value || 3) * 0.8;
+  const m1 = (document.getElementById('massSlider')?.value || 2);
+  simState = {
+    b1: { x: 80, r: 14 + parseInt(m1) * 4, vx: spd, mass: parseInt(m1), color: '#ff6b35' },
+    b2: { x: canvas.width - 80, r: 24, vx: -spd * 0.5, mass: 2, color: '#a855f7' },
+    colliding: false,
+    flash: 0
+  };
+}
+function updateSim3() {
+  initSim3(document.getElementById('simCanvas'), null);
+}
+function drawSim3(canvas, ctx) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#0d1b2a';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const s = simState;
+  const cy = canvas.height / 2;
+
+  // flash on collision
+  if (s.flash > 0) {
+    ctx.fillStyle = `rgba(255,214,10,${s.flash * 0.15})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    s.flash -= 0.05;
+  }
+
+  // center line
+  ctx.setLineDash([4, 6]);
+  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(0, cy);
+  ctx.lineTo(canvas.width, cy);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // balls
+  [s.b1, s.b2].forEach(b => {
+    // glow
+    ctx.beginPath();
+    ctx.arc(b.x, cy, b.r + 8, 0, Math.PI * 2);
+    ctx.fillStyle = b.color + '22';
+    ctx.fill();
+    // ball
+    ctx.beginPath();
+    ctx.arc(b.x, cy, b.r, 0, Math.PI * 2);
+    const g = ctx.createRadialGradient(b.x - b.r * 0.3, cy - b.r * 0.3, 2, b.x, cy, b.r);
+    g.addColorStop(0, b.color + 'ff');
+    g.addColorStop(1, b.color + '88');
+    ctx.fillStyle = g;
+    ctx.fill();
+    // velocity arrow
+    if (Math.abs(b.vx) > 0.05) {
+      const dir = b.vx > 0 ? 1 : -1;
+      const len = Math.min(Math.abs(b.vx) * 12, 60);
+      const ax = b.x + dir * (b.r + 4);
+      ctx.beginPath();
+      ctx.moveTo(ax, cy);
+      ctx.lineTo(ax + dir * len, cy);
+      ctx.strokeStyle = '#ffd60a';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(ax + dir * len, cy - 5);
+      ctx.lineTo(ax + dir * (len + 8), cy);
+      ctx.lineTo(ax + dir * len, cy + 5);
+      ctx.fillStyle = '#ffd60a';
+      ctx.fill();
+    }
+  });
+
+  // labels
+  ctx.fillStyle = '#ff6b35';
+  ctx.font = 'bold 12px Nunito';
+  ctx.textAlign = 'center';
+  ctx.fillText(`Ball A (m=${s.b1.mass}kg)`, s.b1.x, cy - s.b1.r - 14);
+  ctx.fillStyle = '#a855f7';
+  ctx.fillText(`Ball B (m=${s.b2.mass}kg)`, s.b2.x, cy - s.b2.r - 14);
+
+  // collision text
+  if (s.colliding) {
+    ctx.fillStyle = '#ffd60a';
+    ctx.font = 'bold 14px Baloo 2';
+    ctx.fillText('💥 ACTION = REACTION!', canvas.width / 2, 30);
+  } else {
+    ctx.fillStyle = '#8ab4d4';
+    ctx.font = '12px Nunito';
+    ctx.fillText('Balls approaching...', canvas.width / 2, 30);
+  }
+  ctx.textAlign = 'left';
+
+  // physics: collision
+  const dist = Math.abs(s.b1.x - s.b2.x);
+  const minDist = s.b1.r + s.b2.r;
+  if (dist <= minDist) {
+    s.colliding = true; s.flash = 1;
+    // elastic collision
+    const m1 = s.b1.mass, m2 = s.b2.mass;
+    const v1 = s.b1.vx, v2 = s.b2.vx;
+    s.b1.vx = ((m1 - m2) * v1 + 2 * m2 * v2) / (m1 + m2);
+    s.b2.vx = ((m2 - m1) * v2 + 2 * m1 * v1) / (m1 + m2);
+    s.b1.x += s.b1.vx; s.b2.x += s.b2.vx;
+  } else {
+    s.colliding = false;
+  }
+  s.b1.x += s.b1.vx;
+  s.b2.x += s.b2.vx;
+  // bounce walls
+  if (s.b1.x - s.b1.r < 0) { s.b1.x = s.b1.r; s.b1.vx *= -1; }
+  if (s.b1.x + s.b1.r > canvas.width) { s.b1.x = canvas.width - s.b1.r; s.b1.vx *= -1; }
+  if (s.b2.x - s.b2.r < 0) { s.b2.x = s.b2.r; s.b2.vx *= -1; }
+  if (s.b2.x + s.b2.r > canvas.width) { s.b2.x = canvas.width - s.b2.r; s.b2.vx *= -1; }
+}
+
+// ══════════════════════════════════════════
+//  QUIZ ENGINE
+// ══════════════════════════════════════════
+const questions = [
+  {
+    law: 'Law 1 · Inertia', lawColor: '#ff6b35',
+    q: 'A ball is rolling on a smooth floor. What will happen if NO force acts on it?',
+    opts: ['It will speed up', 'It will keep rolling forever', 'It will stop immediately', 'It will turn around'],
+    ans: 1,
+    exp: '✅ Correct! With no friction or force, the ball keeps moving forever. That\'s Newton\'s First Law — inertia!'
+  },
+  {
+    law: 'Law 1 · Inertia', lawColor: '#ff6b35',
+    q: 'Why do you slide forward when a car suddenly brakes?',
+    opts: ['Because the car pushes you', 'Because of gravity', 'Your body wants to keep moving forward', 'Because the seatbelt pulls you'],
+    ans: 2,
+    exp: '✅ Correct! Your body has inertia — it wants to keep moving even when the car stops. Newton\'s First Law!'
+  },
+  {
+    law: 'Law 2 · F = ma', lawColor: '#00d4aa',
+    q: 'Which formula represents Newton\'s Second Law of Motion?',
+    opts: ['F = m + a', 'F = m × a', 'F = m ÷ a', 'F = a ÷ m'],
+    ans: 1,
+    exp: '✅ Exactly! Force = Mass × Acceleration. The bigger the force, the faster the object accelerates!'
+  },
+  {
+    law: 'Law 2 · F = ma', lawColor: '#00d4aa',
+    q: 'You push a toy car and a real car with the SAME force. Which moves faster?',
+    opts: ['The real car', 'They move the same', 'The toy car', 'Neither will move'],
+    ans: 2,
+    exp: '✅ Right! The toy car has less mass, so the same force creates more acceleration. a = F/m!'
+  },
+  {
+    law: 'Law 2 · F = ma', lawColor: '#00d4aa',
+    q: 'If you double the force on an object (keeping mass the same), the acceleration will...',
+    opts: ['Stay the same', 'Be halved', 'Double', 'Triple'],
+    ans: 2,
+    exp: '✅ Correct! Doubling force doubles acceleration (F = ma), since mass stays the same.'
+  },
+  {
+    law: 'Law 3 · Action/Reaction', lawColor: '#a855f7',
+    q: 'When you jump off a boat onto a dock, the boat moves backward. This is an example of...',
+    opts: ["Newton's First Law", "Newton's Third Law", "Gravity only", "Newton's Second Law"],
+    ans: 1,
+    exp: '✅ Yes! You push the dock forward (action), and the boat is pushed backward (reaction). Law 3!'
+  },
+  {
+    law: 'Law 3 · Action/Reaction', lawColor: '#a855f7',
+    q: 'A rocket flies by shooting gas downward. What pushes the rocket UP?',
+    opts: ['Wind', 'Gravity reversed', 'The reaction force from the gas', 'The heat from burning fuel'],
+    ans: 2,
+    exp: '✅ Perfect! Gas shoots down (action) → rocket shoots up (reaction). Newton\'s Third Law powers rockets!'
+  },
+  {
+    law: 'Law 1 · Inertia', lawColor: '#ff6b35',
+    q: 'A book sitting on a table doesn\'t move. Which law explains why it stays still?',
+    opts: ["Newton's Third Law", "Newton's Second Law", "The Law of Gravity", "Newton's First Law"],
+    ans: 3,
+    exp: '✅ Correct! An object at rest stays at rest unless a force acts on it — that\'s Newton\'s First Law!'
+  },
+  {
+    law: 'Law 3 · Action/Reaction', lawColor: '#a855f7',
+    q: 'When you walk, your foot pushes the ground backward. What pushes YOU forward?',
+    opts: ['Your muscles', 'The ground pushing your foot forward', 'Friction only', 'Gravity'],
+    ans: 1,
+    exp: '✅ Right! The ground pushes your foot forward with an equal and opposite force. You can\'t walk without Law 3!'
+  },
+  {
+    law: 'Law 2 · F = ma', lawColor: '#00d4aa',
+    q: 'A 2 kg toy is pushed with 10 Newtons of force. What is its acceleration?',
+    opts: ['2 m/s²', '20 m/s²', '5 m/s²', '12 m/s²'],
+    ans: 2,
+    exp: '✅ Brilliant! a = F ÷ m = 10 ÷ 2 = 5 m/s². That\'s the second law in action!'
+  }
+];
+
+let qIndex = 0;
+let score = 0;
+let answered = false;
+
+function startQuiz() {
+  qIndex = 0; score = 0; answered = false;
+  document.getElementById('quizIntro').style.display = 'none';
+  document.getElementById('quizResults').style.display = 'none';
+  document.getElementById('quizActive').style.display = 'block';
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  const q = questions[qIndex];
+  document.getElementById('qNum').textContent = `Question ${qIndex + 1} of ${questions.length}`;
+  document.getElementById('qScore').textContent = `⭐ Score: ${score}`;
+  document.getElementById('progressFill').style.width = `${((qIndex + 1) / questions.length) * 100}%`;
+  document.getElementById('qTag').textContent = q.law;
+  document.getElementById('qTag').style.background = q.lawColor + '22';
+  document.getElementById('qTag').style.color = q.lawColor;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('feedbackMsg').className = 'feedback-msg';
+  document.getElementById('feedbackMsg').textContent = '';
+  document.getElementById('nextBtn').className = 'next-btn';
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span>${opt}`;
+    btn.onclick = () => checkAnswer(i, btn);
+    grid.appendChild(btn);
+  });
+}
+
+function checkAnswer(idx, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[qIndex];
+  const buttons = document.querySelectorAll('.option-btn');
+  buttons.forEach(b => b.classList.add('disabled'));
+
+  const fb = document.getElementById('feedbackMsg');
+  if (idx === q.ans) {
+    score++;
+    btn.classList.add('correct');
+    fb.textContent = q.exp;
+    fb.className = 'feedback-msg correct show';
+  } else {
+    btn.classList.add('wrong');
+    buttons[q.ans].classList.add('correct');
+    fb.textContent = `❌ Not quite! ${q.exp.replace('✅ ', '')}`;
+    fb.className = 'feedback-msg wrong show';
+  }
+  document.getElementById('qScore').textContent = `⭐ Score: ${score}`;
+  document.getElementById('nextBtn').className = 'next-btn show';
+}
+
+function nextQuestion() {
+  qIndex++;
+  if (qIndex >= questions.length) showResults();
+  else showQuestion();
+}
+
+function showResults() {
+  document.getElementById('quizActive').style.display = 'none';
+  const res = document.getElementById('quizResults');
+  res.style.display = 'block';
+
+  const pct = Math.round((score / questions.length) * 100);
+  const circle = document.getElementById('scoreCircle');
+  document.getElementById('finalScore').textContent = `${score}/${questions.length}`;
+
+  let emoji, title, msg, circleColor;
+  if (pct >= 90) {
+    emoji = '🏆'; title = 'Science Genius!'; circleColor = '#ffd60a';
+    msg = 'Outstanding! You\'ve mastered Newton\'s Laws! Sir Isaac Newton would be proud! 🎉';
+  } else if (pct >= 70) {
+    emoji = '🌟'; title = 'Great Job!'; circleColor = '#00d4aa';
+    msg = 'You know your physics well! Keep exploring the simulations to perfect your knowledge!';
+  } else if (pct >= 50) {
+    emoji = '👍'; title = 'Good Effort!'; circleColor = '#a855f7';
+    msg = 'You\'re on the right track! Try the simulations again and then retake the quiz!';
+  } else {
+    emoji = '📚'; title = 'Keep Learning!'; circleColor = '#ff6b35';
+    msg = 'Science takes practice! Explore the simulations and try again — you\'ll get there!';
+  }
+
+  circle.style.borderColor = circleColor;
+  document.getElementById('resultsTitle').textContent = emoji + ' ' + title;
+  document.getElementById('resultsMsg').textContent = msg;
+}
+</script>
+</body>
+</html>
